@@ -1,37 +1,34 @@
 package com.duoc.model;
 
 
-import com.duoc.discount.Component;
-import com.duoc.manager.DiscountManager;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CartItem {
-    private final List<Component> products = new ArrayList<>();
+    private final Product product;
+    private int quantity;
 
-    public void addProduct(Component product) {
-        products.add(product);
+    public CartItem(Product product, int quantity) {
+        this.product = product;
+        this.quantity = quantity;
     }
 
-    public void removeProduct(Component product) {
-        products.remove(product);
+    public Product getProduct() {
+        return product;
     }
 
-    public List<Component> getProducts() {
-        return products;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public int getTotalWithoutDiscount() {
-        return products.stream()
-                .mapToInt(Component::getPrice)
-                .sum();
+    public void increaseQuantity(int amount) {
+        this.quantity += amount;
     }
 
-    public int getTotalWithDiscount(DiscountManager manager) {
-        return products.stream()
-                .map(manager::applyDecorators)
-                .mapToInt(Component::getPrice)
-                .sum();
+    public int getTotalPrice() {
+        return product.getPrice() * quantity;
+    }
+
+    @Override
+    public String toString() {
+        return product.getName() + " x" + quantity + " = $" + getTotalPrice();
     }
 }

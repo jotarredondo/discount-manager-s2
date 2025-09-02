@@ -1,8 +1,7 @@
 package com.duoc.model;
 
-import com.duoc.discount.Component;
 
-public class Product implements Component {
+public class Product {
     private final String name;
     private final String category;
     private final int price;
@@ -13,7 +12,20 @@ public class Product implements Component {
         this.price = price;
     }
 
-    @Override public String getName() { return name; }
-    @Override public String getCategory() { return category; }
-    @Override public int getPrice() { return price; }
+    public String getName() {
+        return name;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + category + ") $" + price;
+    }
 }
